@@ -9,19 +9,19 @@ let
     {
       aarch64-darwin = {
         name = "macos-aarch64";
-        hash = "sha256-yyms9k5Ue50TdK3SV8jc+k7nA1ZNMBQ7DvZOrXhWQYA=";
+        hash = "sha256-PkfLlFwdTlGwPupiL3RIyKzXguAD1VeFafFjcQ4++sQ=";
       };
       x86_64-darwin = {
         name = "macos-x86_64";
-        hash = "sha256-FQ/7sWRuOe38OyoJk0wbNGevwF1PbDUWp/YtWQdaK0M=";
+        hash = "sha256-3Xsjdp+vog2f3zT2yTp8vxykQ7dJ/fZyDeAe/SPejuY=";
       };
       aarch64-linux = {
         name = "linux-aarch64";
-        hash = "sha256-bt+kFX9mfi3tDyGbeemcIxESLnosR7MAdE9YxBh9DNU=";
+        hash = "sha256-DzMBG+fP6RVwFHrpm2xxUtayNcwI9ucMJho1e4/xZCY=";
       };
       x86_64-linux = {
         name = "linux-x86_64";
-        hash = "sha256-2UwgKTjFAoJ5ybDnmDC64xRFWPFYUPI0NbH5Lvar+GM=";
+        hash = "sha256-kjS11DkOxK3A33S/u/r+4TZH3s7gCKFHFJWk5VNUOUg=";
       };
     }
     .${stdenvNoCC.hostPlatform.system}
@@ -29,8 +29,8 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "fx";
-  version = "0.0.17";
-  rev = "11a6daf7d5001592158b24e8c0d5612e8c2e5de1";
+  version = "0.0.18";
+  rev = "33c209f1ef6870a581b5ce0534942cbbaee58b13";
 
   src = fetchurl {
     url = "https://releases.fx.sh/dev/${finalAttrs.rev}/fx-${platform.name}.tar.gz";

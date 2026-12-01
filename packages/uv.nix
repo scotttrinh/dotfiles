@@ -4,7 +4,7 @@
 }:
 
 let
-  rustToolchain = rust-bin.stable."1.96.0".default;
+  rustToolchain = rust-bin.stable."1.100.0".default;
   rustPlatform = pkgs.makeRustPlatform {
     cargo = rustToolchain;
     rustc = rustToolchain;
@@ -27,16 +27,16 @@ pkgs.callPackage
 
     rustPlatform.buildRustPackage (finalAttrs: {
       pname = "uv";
-      version = "0.11.23";
+      version = "0.13.10";
 
       src = fetchFromGitHub {
         owner = "astral-sh";
         repo = "uv";
         tag = finalAttrs.version;
-        hash = "sha256-MnUPkK611P7Q4hI2iJYV8zA4zNadFzR36cxXJM3dIR0=";
+        hash = "sha256-PPYR8hJ2qu6Nx+v1sx+dWb0GjafgSzEHBqsZ60FgnC8=";
       };
 
-      cargoHash = "sha256-xyUtEnhO9E+sje2tk/cPPKJUJgC8NQvv6gA/wnGM2Xc=";
+      cargoHash = "sha256-gPfVo5e0UAHH9xPEdmHSmZOFfFPKQG3MNc/ZoPwuWEI=";
 
       buildInputs = [ rust-jemalloc-sys ];
 
