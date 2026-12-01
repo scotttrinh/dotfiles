@@ -64,7 +64,9 @@ in
     let
       fx = pkgs.writeShellScriptBin "fx" ''
         export AI_GATEWAY_API_KEY="$(tr -d '\r\n' < ${config.sops.secrets.ai_gateway_api_key.path})"
-        exec ${lib.getExe selfPackages.fx} "$@"
+        export FX_TRACE=1
+        export FX_TRACE_SCOPES=decision,permission
+        exec ${lib.getExe config.selectedPackages.fx} "$@"
       '';
     in
     {
@@ -91,7 +93,7 @@ in
       };
 
       selectedPackages = {
-        fx = selfPackages.fx;
+        fx = selfPackages.fx-src;
         devbox = selfPackages.devbox;
       };
 
