@@ -213,14 +213,6 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
-(defun scott/open-repo-status-for-client ()
-  (when (eq (window-buffer) (doom-fallback-buffer))
-    (when-let* ((directory (getenv "PWD" (selected-frame)))
-                ((locate-dominating-file directory ".git")))
-      (magit-status directory))))
-
-(add-hook 'server-after-make-frame-hook #'scott/open-repo-status-for-client)
-
 (use-package! dimmer
   :init
   (setq dimmer-fraction 0.5)
@@ -234,7 +226,7 @@
   (add-to-list 'doom-env-allow "^SSH_AUTH_SOCK$"))
 
 (use-package! exec-path-from-shell
-  :when (or (daemonp) (memq window-system '(mac ns x)))
+  :when (memq window-system '(mac ns x))
   :init
   (setq exec-path-from-shell-check-startup-files nil)
   :config

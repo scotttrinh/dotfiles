@@ -80,15 +80,5 @@ in
         all-the-icons-nerd-fonts
       ];
     };
-
-    services.emacs.enable = true;
-
-    launchd.agents.emacs.config = {
-      ProgramArguments = lib.mkForce [
-        "${config.programs.emacs.finalPackage}/Applications/Emacs.app/Contents/MacOS/Emacs"
-        "--fg-daemon"
-      ];
-      EnvironmentVariables.COLORTERM = "truecolor";
-    };
   };
 }
