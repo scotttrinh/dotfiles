@@ -65,7 +65,7 @@ let
 in
 {
   selectedPackages = selectedPackages // {
-    inherit (pkgs) bat fzf jq btop tmate;
+    inherit (pkgs) bat fzf jq btop;
   };
 
   home.packages = builtins.attrValues selectedPackages;
@@ -79,6 +79,5 @@ in
     fzf.enable = true;
     jq.enable = true;
     btop.enable = true;
-    tmate.enable = true;
   };
 }
