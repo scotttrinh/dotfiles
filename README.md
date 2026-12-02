@@ -45,8 +45,7 @@ dotfiles/
 │
 └── packages/                    # Custom package definitions (manually imported)
     ├── pi.nix                   #   Wrapper script around `uvx pi@latest`
-    ├── ty.nix                   #   Rust type checker (built from source)
-    └── zcode-acp.nix            #   ACP adapter for ZCode / GLM
+    └── ty.nix                   #   Rust type checker (built from source)
 ```
 
 ### How Auto-Discovery Works
