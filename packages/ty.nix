@@ -13,27 +13,27 @@ let
     {
       aarch64-darwin = {
         name = "aarch64-apple-darwin";
-        hash = "sha256-IJo6dCqM+KAtWDb5nI4PAMhGWvoHIcAa9M7PPtCAIkg=";
+        hash = "sha256-Eo8RcE+WGbbbBSH4+EjojNsPF60NVbIDUaCou9VPvo0=";
       };
       x86_64-darwin = {
         name = "x86_64-apple-darwin";
-        hash = "sha256-L57rN30pYu/zxmYW3UZhDKr+TA8rppzyneSrfPPUoQg=";
+        hash = "sha256-WamSR28reE1BQCPY0vbq8FVyyNCh2beYV/tgZWY1iFE=";
       };
       # Static musl builds run anywhere, including NixOS, without patchelf.
       aarch64-linux = {
         name = "aarch64-unknown-linux-musl";
-        hash = "sha256-xhXiWlME0mXlcFwSgJ1pFUiRChW3phV0U+5U1W41ByE=";
+        hash = "sha256-7zG9jBg1cjNEMF6In8BdIzKDprw3nnDkBkhmh6/l+uI=";
       };
       x86_64-linux = {
         name = "x86_64-unknown-linux-musl";
-        hash = "sha256-OY310GDQ14PlpAcbAmBm7xnp7YAGww2cd2XWUkkvLXw=";
+        hash = "sha256-epNDWcanEV8OTKLDY0s4XsHvCHum1/B7hNLmqyJAqIQ=";
       };
     }.${stdenvNoCC.hostPlatform.system}
       or (throw "ty is not supported on ${stdenvNoCC.hostPlatform.system}");
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ty";
-  version = "0.0.113";
+  version = "1.0.0";
 
   src = fetchurl {
     url = "https://github.com/astral-sh/ty/releases/download/${finalAttrs.version}/ty-${platform.name}.tar.gz";
