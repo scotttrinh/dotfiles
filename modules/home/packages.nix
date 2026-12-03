@@ -16,7 +16,7 @@ let
       unar
       nodejs_24
       corepack_24
-      python312
+      python314
       go
       gopls
       gnupg

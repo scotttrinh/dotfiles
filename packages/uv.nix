@@ -18,10 +18,13 @@ pkgs.callPackage
     , stdenv
     , versionCheckHook
     , installShellFiles
+    , pkg-config
     , buildPackages
     , python3Packages
     , nix-update-script
+    , aws-lc
     , rust-jemalloc-sys
+    , zstd
     ,
     }:
 
@@ -38,9 +41,16 @@ pkgs.callPackage
 
       cargoHash = "sha256-gPfVo5e0UAHH9xPEdmHSmZOFfFPKQG3MNc/ZoPwuWEI=";
 
-      buildInputs = [ rust-jemalloc-sys ];
+      buildInputs = [
+        aws-lc
+        rust-jemalloc-sys
+        zstd
+      ];
 
-      nativeBuildInputs = [ installShellFiles ];
+      nativeBuildInputs = [
+        installShellFiles
+        pkg-config
+      ];
 
       cargoBuildFlags = [
         "--package"
