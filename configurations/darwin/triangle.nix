@@ -61,14 +61,6 @@ in
   # This merges with configurations/home/scotttrinh.nix
   home-manager.users.scotttrinh =
     { lib, config, ... }:
-    let
-      fx = pkgs.writeShellScriptBin "fx" ''
-        export AI_GATEWAY_API_KEY="$(tr -d '\r\n' < ${config.sops.secrets.ai_gateway_api_key.path})"
-        export FX_TRACE=1
-        export FX_TRACE_SCOPES=decision,permission
-        exec ${lib.getExe config.selectedPackages.fx} "$@"
-      '';
-    in
     {
       me.gitSigning.publicKey = onePasswordSigningPublicKey;
 
@@ -78,6 +70,8 @@ in
       socketFirewall.enable = true;
       doomConfig.caldav.enable = true;
       doomConfig.muster.enable = true;
+
+      linearmouse.enable = true;
 
       sops.defaultSopsFile = ../../secrets/triangle.yaml;
 
@@ -92,14 +86,8 @@ in
         mode = "0400";
       };
 
-      selectedPackages = {
-        fx = selfPackages.fx-src;
-        devbox = selfPackages.devbox;
-      };
-
       home.packages = [
-        fx
-        config.selectedPackages.devbox
+        selfPackages.fx
       ];
 
       claudeCode = {
@@ -120,6 +108,10 @@ in
         echo "Setting up work repositories..."
         ${lib.concatMapStrings cloneRepoScript workRepos}
       '';
+
+      home.sessionVariables = {
+        __VERCEL_FF_DPOP = "1";
+      };
     };
 
   # Used for backwards compatibility, please read the changelog before changing.
@@ -132,12 +124,10 @@ in
       Xcode = 497799835;
     };
     casks = [
+      "linearmouse"
       "slack"
-      "cursor"
       "orbstack"
     ];
-    brews = [
-      "supabase"
-    ];
+    brews = [];
   };
 }

@@ -54,13 +54,13 @@ in
 stdenv.mkDerivation {
   pname = "fx-src";
   # PR #3257: feat/decision-model-provider
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "vercel-labs";
     repo = "fx";
-    rev = "f5ec969065e01d53455281bee636c45bbf250f49";
-    hash = "sha256-KVdi3jlFAnvhhAErzEukvlb4KYguBaqqQB1MX6YIZ64=";
+    rev = "11ca9d36202e4de0149390a46a794d53a35a24a0";
+    hash = "sha256-lS80sw3v5opyfpl3OGP8WhuTulAraU/dqhy659UFInE=";
   };
 
   nativeBuildInputs = [ zig_0_17_1 ];

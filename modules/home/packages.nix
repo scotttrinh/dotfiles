@@ -9,13 +9,13 @@ let
   selectedPackages = with pkgs; {
     ty = selfPackages.ty;
     uv = selfPackages.uv;
+    pnpm = selfPackages.pnpm;
     inherit
       age
       sops
       ffmpeg
       unar
-      nodejs_24
-      corepack_24
+      nodejs_26
       python314
       go
       gopls

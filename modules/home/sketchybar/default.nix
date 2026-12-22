@@ -1,5 +1,6 @@
-{ config, lib, pkgs, ... }:
+{ config, flake, lib, pkgs, ... }:
 let
+  sketchybarPkg = flake.inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.sketchybar;
   goPlugins = pkgs.callPackage ./go/package.nix { };
   sketchybarConfig = pkgs.runCommand "sketchybar-config" { } ''
     cp -R ${./config} "$out"
@@ -16,7 +17,7 @@ let
 in
 {
   config = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-    selectedPackages.sketchybar = pkgs.sketchybar;
+    selectedPackages.sketchybar = sketchybarPkg;
     selectedPackages.sketchybar-plugins = goPlugins;
 
     programs.sketchybar = {

@@ -1,0 +1,114 @@
+{
+  "schemes": [
+    {
+      "if": [
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0131"
+          }
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0132"
+          }
+        }
+      ],
+      "buttons": {
+        "universalBackForward": true,
+        "mappings": [
+          {
+            "trigger": { "input": { "button": 5 } },
+            "outcomes": {
+              "shortPress": {
+                "run": "/opt/homebrew/bin/aerospace workspace 1"
+              }
+            }
+          },
+          {
+            "trigger": { "input": { "button": 6 } },
+            "outcomes": {
+              "shortPress": {
+                "run": "/opt/homebrew/bin/aerospace workspace 2"
+              }
+            }
+          },
+          {
+            "trigger": { "input": { "button": 7 } },
+            "outcomes": {
+              "shortPress": "missionControl",
+              "longPress": "appExpose"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "if": [
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0131"
+          },
+          "app": "com.google.Chrome"
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0132"
+          },
+          "app": "com.google.Chrome"
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0131"
+          },
+          "app": "company.thebrowser.Browser"
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0132"
+          },
+          "app": "company.thebrowser.Browser"
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0131"
+          },
+          "app": "dev.yury.browse.prototype"
+        },
+        {
+          "device": {
+            "vendorID": "0x056e",
+            "productID": "0x0132"
+          },
+          "app": "dev.yury.browse.prototype"
+        }
+      ],
+      "buttons": {
+        "mappings": [
+          {
+            "trigger": { "input": { "button": 3 } },
+            "outcomes": {
+              "shortPress": {
+                "keyPress": ["command", "["]
+              }
+            }
+          },
+          {
+            "trigger": { "input": { "button": 4 } },
+            "outcomes": {
+              "shortPress": {
+                "keyPress": ["command", "]"]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
