@@ -103,6 +103,17 @@ an image that has never seen a chat buffer simply yields nil."
                   (derived-mode-p 'benedict-chat-mode)))
               (buffer-list)))
 
+(defun scott/benedict--create-session (model prompt)
+  "Create a session with MODEL and PROMPT, capturing the launch directory for eval.
+Prefer the Projectile root when launching inside a project."
+  (let ((session (benedict-session-create :model model :tools scott/benedict-tools
+                                          :system-prompt prompt)))
+    (when (memq 'eval-elisp scott/benedict-tools)
+      (benedict-eval-attach
+       session :project-root (expand-file-name (or (scott/benedict-project--root)
+                                                   default-directory))))
+    session))
+
 (defun scott/benedict ()
   "Open a chat buffer on a new Benedict session against `scott/benedict-model'.
 
@@ -122,9 +133,7 @@ Sending during a run is not an error -- the kernel queues it as steering."
   (scott/benedict--load)
   (pop-to-buffer
    (benedict-chat-for-session
-    (benedict-session-create :model scott/benedict-model
-                             :tools scott/benedict-tools
-                             :system-prompt scott/benedict-system-prompt))))
+    (scott/benedict--create-session scott/benedict-model scott/benedict-system-prompt))))
 
 (defun scott/benedict-demo ()
   "Open a chat buffer on a scripted offline Benedict session.
@@ -142,9 +151,7 @@ component row the frontend draws."
                      (:tool-call eval-elisp (:form "(+ 1 2)") :id "call_1"))
                     ((:text "The answer is **3**.")))))
          (model (benedict-provider-fake-model script :reasoning-p t))
-         (session (benedict-session-create :model model
-                                           :tools scott/benedict-tools
-                                           :system-prompt "You are helpful.")))
+         (session (scott/benedict--create-session model "You are helpful.")))
     (pop-to-buffer (benedict-chat-for-session session))
     (benedict-session-submit session "What is (+ 1 2)?")
     session))
